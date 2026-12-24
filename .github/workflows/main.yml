@@ -23,13 +23,30 @@ jobs:
         with:
           gradle-version: 9.3.0
 
-      - name: Build Fabric JAR
-        run: gradle build --no-daemon
+      - name: Locate Gradle project and build JAR
+        run: |
+          if [ ! -f settings.gradle ] && [ -z "$(find . -maxdepth 3 -name settings.gradle)" ]; then
+            ZIP=$(find . -maxdepth 2 -name "*.zip" | head -n 1)
+            if [ -n "$ZIP" ]; then
+              echo "Unzipping $ZIP..."
+              unzip -o "$ZIP" -d _mod_src
+            fi
+          fi
+          PROJECT_DIR=$(dirname "$(find . -maxdepth 4 -name settings.gradle | head -n 1)")
+          if [ -z "$PROJECT_DIR" ] || [ ! -f "$PROJECT_DIR/settings.gradle" ]; then
+            echo "ERROR: Could not find settings.gradle anywhere in the repo:"
+            find . -maxdepth 3
+            exit 1
+          fi
+          echo "Building in: $PROJECT_DIR"
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+          cd "$PROJECT_DIR"
+          gradle build --no-daemon
 
       - name: Upload built mod JAR
         uses: actions/upload-artifact@v4
         with:
           name: indospark-1.21.11-jar
           path: |
-            build/libs/*.jar
-            !build/libs/*-sources.jar
+            ${{ env.PROJECT_DIR }}/build/libs/*.jar
+            !${{ env.PROJECT_DIR }}/build/libs/*-sources.jar
