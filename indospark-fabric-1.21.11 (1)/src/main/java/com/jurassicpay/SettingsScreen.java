@@ -403,7 +403,7 @@ public class SettingsScreen extends Screen {
 
         // Live In-Game Balance card
         int by = y + 23;
-        int bh = 36;
+        int balH = 36;
         g.fill(rx, by, rx + sideW, by + bh, Theme.mix(th.panel, Theme.AMBER_GOLD, 0.14f));
         drawBorder(g, rx, by, sideW, bh, Theme.AMBER_GOLD);
         g.fill(rx, by, rx + sideW, by + 2, Theme.AMBER_GOLD);
@@ -416,7 +416,7 @@ public class SettingsScreen extends Screen {
         int balCol = pt.hasBalance() ? Theme.AMBER_GOLD : (pt.getNetProfit().signum() >= 0 ? Theme.JUNGLE_GREEN : Theme.INGEN_RED);
         g.drawString(font, balTxt, rx + sideW / 2 - font.width(balTxt) / 2, by + 20, balCol, false);
 
-        int sy = by + bh + 6;
+        int sy = by + balH + 6;
         int sh = Math.max(48, (y + availH) - sy);
         g.fill(rx, sy, rx + sideW, sy + sh, th.panel);
         drawBorder(g, rx, sy, sideW, sh, th.border);
@@ -1336,7 +1336,14 @@ public class SettingsScreen extends Screen {
         g.fill(x, y, x + 1, y + h, col);
         g.fill(x + w - 1, y, x + w, y + h, col);
     }
-
+private void drawLine(GuiGraphics g, int x0, int y0, int x1, int y1, int col) {
+        int steps = Math.max(1, Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)));
+        for (int i = 0; i <= steps; i++) {
+            int px = x0 + Math.round((x1 - x0) * (i / (float) steps));
+            int py = y0 + Math.round((y1 - y0) * (i / (float) steps));
+            g.fill(px, py, px + 2, py + 2, col);
+        }
+    }
     private void drawChartSegment(GuiGraphics g, int x0, int y0, int x1, int y1, int col, int fillCol, int bottomY) {
         int steps = Math.max(1, Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)));
         for (int i = 0; i <= steps; i++) {
