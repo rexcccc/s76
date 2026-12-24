@@ -404,8 +404,8 @@ public class SettingsScreen extends Screen {
         // Live In-Game Balance card
         int by = y + 23;
         int balH = 36;
-        g.fill(rx, by, rx + sideW, by + bh, Theme.mix(th.panel, Theme.AMBER_GOLD, 0.14f));
-        drawBorder(g, rx, by, sideW, bh, Theme.AMBER_GOLD);
+        g.fill(rx, by, rx + sideW, by + balH, Theme.mix(th.panel, Theme.AMBER_GOLD, 0.14f));
+        drawBorder(g, rx, by, sideW, balH, Theme.AMBER_GOLD);
         g.fill(rx, by, rx + sideW, by + 2, Theme.AMBER_GOLD);
         g.fill(rx + 6, by + 7, rx + 12, by + 13, Theme.AMBER_GOLD);
         g.fill(rx + 7, by + 8, rx + 11, by + 12, 0xFFFFFCE8);
