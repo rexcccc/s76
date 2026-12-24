@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "jurassicpay",
+  "version": "${version}",
+  "name": "Indo'sPark",
+  "description": "Jurassic Park themed DonutSMP payment tracker, daily balance chart with dino tracker, live skin preview, and animated Mosasaurus ocean bar.",
+  "authors": ["indominrex"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.jurassicpay.JurassicPayClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "icon": "assets/jurassicpay/icon.png"
+}
